@@ -1,0 +1,79 @@
+.card {
+  margin-top: 30px;
+  background: var(--card);
+  border-radius: 12px;
+  padding-bottom: 22px;
+}
+
+.cardHead {
+  padding: 30px 30px 0;
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+}
+
+.cardTitle {
+  font-family: Cairo, Inter, system-ui, sans-serif;
+  font-size: 20px;
+  font-weight: 700;
+  line-height: 20px;
+  color: var(--fg-2);
+  margin-top: 14px;
+}
+
+.actions {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.smallBtn {
+  width: 42px;
+  height: 42px;
+  border-radius: 8px;
+  border: 1px solid var(--line-1);
+  background: var(--card);
+  cursor: pointer;
+  color: var(--fg-3);
+  display: grid;
+  place-items: center;
+
+  &:hover {
+    filter: brightness(0.98);
+  }
+}
+
+.addBtn {
+  width: 147px;
+  height: 42px;
+  border-radius: 6px;
+  border: 0;
+  background: var(--blue);
+  color: var(--products-add-fg);
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 12px;
+  padding: 0 14px 0 20px;
+}
+
+.addText {
+  font-family: Cairo, Inter, system-ui, sans-serif;
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 26px;
+}
+
+.addPlus {
+  min-width: 22px;
+  width: 22px;
+  height: 22px;
+  color: var(--white);
+}
+
+.addCaret {
+  margin-left: auto;
+  color: var(--white);
+  opacity: 0.95;
+}

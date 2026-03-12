@@ -1,0 +1,67 @@
+.backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 40;
+}
+
+.overlay {
+  position: absolute;
+  inset: 0;
+  background: var(--overlay-modal);
+  display: grid;
+  place-items: center;
+  padding: 18px;
+}
+
+.modal {
+  width: min(560px, 100%);
+  border-radius: 18px;
+  background: var(--card);
+  border: 1px solid var(--line-modal);
+  box-shadow: var(--shadow);
+  overflow: hidden;
+  animation: in 160ms ease-out;
+}
+
+.head {
+  padding: 14px 16px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1px solid var(--line-modal-strong);
+}
+
+.title {
+  font-weight: 800;
+  letter-spacing: -0.01em;
+}
+
+.close {
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+  color: var(--icon-muted);
+  display: grid;
+  place-items: center;
+  padding: 4px;
+}
+
+.close:hover {
+  color: var(--icon-muted-hover);
+}
+
+.body {
+  padding: 16px;
+}
+
+@keyframes in {
+  from {
+    transform: translateY(8px);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
