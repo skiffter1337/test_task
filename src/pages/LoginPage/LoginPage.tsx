@@ -1,4 +1,5 @@
-import { useState } from 'react'
+import { useState } from "react";
+import type { SubmitEventHandler } from "react";
 import { useAuth } from '../../shared/auth'
 import { IconEyeOff, IconLock, IconLogoMark, IconUser, IconX } from '../../shared/ui/icons'
 import { validateLogin, type LoginFieldErrors } from './model'
@@ -17,12 +18,33 @@ export function LoginPage() {
 
   const canClear = username.length > 0
 
+  const onSubmitHandler: SubmitEventHandler<HTMLFormElement> = (e) => {
+    e.preventDefault()
+    setApiError(null)
+
+    const nextErrors = validateLogin({ username, password })
+    setErrors(nextErrors)
+    if (Object.keys(nextErrors).length) return
+
+    setLoading(true)
+    void (async () => {
+      try {
+        await login({ username: username.trim(), password, persist })
+      } catch (err) {
+        const msg = err instanceof Error ? err.message : 'Ошибка авторизации'
+        setApiError(msg)
+      } finally {
+        setLoading(false)
+      }
+    })()
+  }
+
   return (
     <div className={styles.page}>
       <div className={styles.card} role="region" aria-label="Авторизация">
         <div className={styles.logo} aria-hidden="true">
           <div className={styles.logoInner}>
-            <IconLogoMark className={styles.logoIcon} />
+            <IconLogoMark  />
           </div>
         </div>
 
@@ -31,23 +53,7 @@ export function LoginPage() {
 
         <form
           className={styles.form}
-          onSubmit={async (e) => {
-            e.preventDefault()
-            setApiError(null)
-            const nextErrors = validateLogin({ username, password })
-            setErrors(nextErrors)
-            if (Object.keys(nextErrors).length) return
-
-            setLoading(true)
-            try {
-              await login({ username: username.trim(), password, persist })
-            } catch (err) {
-              const msg = err instanceof Error ? err.message : 'Ошибка авторизации'
-              setApiError(msg)
-            } finally {
-              setLoading(false)
-            }
-          }}
+          onSubmit={onSubmitHandler}
         >
           <div className={styles.field}>
             <label className={styles.label} htmlFor="login">
@@ -129,4 +135,3 @@ export function LoginPage() {
     </div>
   )
 }
-
